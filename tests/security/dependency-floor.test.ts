@@ -1,9 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Installed packages must stay at or above the release that fixes their known critical CVEs.
+// Installed packages must stay at or above the release that fixes their known critical and high CVEs.
 const FLOORS: Record<string, string> = {
   "cross-spawn": "7.1.0", // GHSA-ghv9-86vm-4v8m
+  "@modelcontextprotocol/sdk": "1.32.0",
+  "body-parser": "2.4.0",
+  undici: "8.12.2",
+  zod: "4.6.6",
 };
 
 const lock = JSON.parse(readFileSync(new URL("../../package-lock.json", import.meta.url), "utf8"));
