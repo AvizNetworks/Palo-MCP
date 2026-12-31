@@ -9,9 +9,11 @@ export function xmlEscape(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+// .regex(), not .startsWith(): zod 4.6 adds "format": "starts_with" to the tool schema for the
+// latter, which is not a JSON Schema format and some LLM providers reject unknown ones.
 export const configXpath = z
   .string()
-  .startsWith("/config")
+  .regex(/^\/config.*/, 'Invalid string: must start with "/config"')
   .describe("XPath to a configuration location (must start with '/config')");
 
 export const deviceGroup = z
@@ -30,13 +32,13 @@ export const nlogsSchema = z
 export const xmlElement = z
   .string()
   .min(1)
-  .startsWith("<")
+  .regex(/^<.*/, 'Invalid string: must start with "<"')
   .describe("XML element string (must start with '<')");
 
 export const xmlCommand = z
   .string()
   .min(1)
-  .startsWith("<")
+  .regex(/^<.*/, 'Invalid string: must start with "<"')
   .describe("XML operational command (must start with '<')");
 
 export const commitDescription = z
